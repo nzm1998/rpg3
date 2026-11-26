@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1cda762b4ab6c40fe841c72f71fa3e62, type: 3}
   m_Name: Mushroom
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
-  itemName: Mushroom
-  itemDescription: it might be mushroom
+  itemName: Forest Mushroom
+  itemDescription: Bitter but fortifying. Raises max HP by 2.
   itemSprite: {fileID: 8793915729297761979, guid: 040c3a40238684206a5cd65dc87b1507, type: 3}
   isGold: 0
   damage: 0
   currentHealth: 0
   speed: 0
-  maxHealth: 1
+  maxHealth: 2
   duration: 0
   stackSize: 3

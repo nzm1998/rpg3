@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1ce9e6885e984af4b8fda7de65378ba, type: 3}
   m_Name: ActorSo 1
   m_EditorClassIdentifier: Assembly-CSharp::ActorSO
-  actorName: bob
+  actorName: Merchant Gilda
   sprite: {fileID: -7151335025817718036, guid: 0a7501399085d4389954b023a57a3f88, type: 3}

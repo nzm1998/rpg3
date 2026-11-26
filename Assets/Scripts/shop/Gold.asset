@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1cda762b4ab6c40fe841c72f71fa3e62, type: 3}
   m_Name: Gold
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
-  itemName: Gold
-  itemDescription: it might be gold
+  itemName: Gold Coin
+  itemDescription: Small, bright, and welcome in every village market.
   itemSprite: {fileID: -7942359355602504142, guid: bc8c04fb58b0144219c1325f01f3534c, type: 3}
   isGold: 1
   damage: 0

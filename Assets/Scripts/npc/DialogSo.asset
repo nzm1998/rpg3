@@ -14,11 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogSO
   dialogLines:
   - speaker: {fileID: 11400000, guid: 9da6e244178614717a1ae07918866ffa, type: 2}
-    text: hello
+    text: You must be the traveler from beyond the hills.
   - speaker: {fileID: 11400000, guid: 9da6e244178614717a1ae07918866ffa, type: 2}
-    text: imbob
+    text: Welcome to Greenhollow. Not much of a town, but we keep the lanterns lit.
   - speaker: {fileID: 11400000, guid: 9da6e244178614717a1ae07918866ffa, type: 2}
-    text: nicetomeetyou
+    text: Gilda runs the market stall down the road. She buys anything you can carry.
+  - speaker: {fileID: 11400000, guid: 9da6e244178614717a1ae07918866ffa, type: 2}
+    text: The old stone shrine north of here still hums at night. I would not linger there.
+  - speaker: {fileID: 11400000, guid: 9da6e244178614717a1ae07918866ffa, type: 2}
+    text: If you follow the road west, you will reach the wilds. Monsters roam past the fields.
+  - speaker: {fileID: 11400000, guid: 9da6e244178614717a1ae07918866ffa, type: 2}
+    text: Take care, and come back with a story worth telling.
   dialogOptions:
   - optionText: tell me more
     nextDialogSO: {fileID: 11400000, guid: 060c2501e8eca42e5b5cfff68d43bd9f, type: 2}

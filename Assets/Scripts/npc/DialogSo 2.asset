@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: DialogSo 2
   m_EditorClassIdentifier: Assembly-CSharp::DialogSO
   dialogLines:
-  - speaker: {fileID: 11400000, guid: 9da6e244178614717a1ae07918866ffa, type: 2}
-    text: good
-  - speaker: {fileID: 11400000, guid: 9da6e244178614717a1ae07918866ffa, type: 2}
-    text: youcan shop ,buy use
-  - speaker: {fileID: 11400000, guid: 9da6e244178614717a1ae07918866ffa, type: 2}
-    text: and fight
+  - speaker: {fileID: 11400000, guid: 861f2c6078e3048ffa9e5112544fe2d7, type: 2}
+    text: Fresh stock today. Take a look.
+  - speaker: {fileID: 11400000, guid: 861f2c6078e3048ffa9e5112544fe2d7, type: 2}
+    text: Meat for the road, mushrooms for the courage, wood for the fire.
+  - speaker: {fileID: 11400000, guid: 861f2c6078e3048ffa9e5112544fe2d7, type: 2}
+    text: Gold is gold. Everything else is negotiable.
   dialogOptions: []

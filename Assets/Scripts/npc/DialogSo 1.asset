@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogSO
   dialogLines:
   - speaker: {fileID: 11400000, guid: 9da6e244178614717a1ae07918866ffa, type: 2}
-    text: good
+    text: The shrine? It was here before the first house.
   - speaker: {fileID: 11400000, guid: 9da6e244178614717a1ae07918866ffa, type: 2}
-    text: youcan shop ,buy use
+    text: The elders say it marks where the mountain sank into the plain.
   - speaker: {fileID: 11400000, guid: 9da6e244178614717a1ae07918866ffa, type: 2}
-    text: and fight
+    text: Now it is only cold stone and old moss. Still, travelers like to touch it for luck.
   dialogOptions: []
