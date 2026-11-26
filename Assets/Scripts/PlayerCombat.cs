@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class PlayerCombat : MonoBehaviour
 {
@@ -27,10 +28,31 @@ public void Attack()
 public void dealDamage()
 {
     Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attackPoint.position, StatsManager.Instance.weaponRange, enemyLayer);
-    foreach (Collider2D enemy in hitEnemies)
+    float facing = transform.localScale.x >= 0f ? 1f : -1f;
+    HashSet<EnemyHealth> damaged = new HashSet<EnemyHealth>();
+    foreach (Collider2D hit in hitEnemies)
     {
-        enemy.GetComponent<EnemyHealth>().ChangeHealth(-StatsManager.Instance.damage);
-        enemy.GetComponent<EnemyKnockDown>().KnockDown(transform, StatsManager.Instance.knockbackForce, StatsManager.Instance.knockbackTime, StatsManager.Instance.stuntime);
+        EnemyHealth enemy = hit.GetComponentInParent<EnemyHealth>();
+        if (enemy == null || damaged.Contains(enemy))
+        {
+            continue;
+        }
+
+        // 只打身前：怪物必须在角色朝向的一侧，身后打不到
+        Vector2 toEnemy = (Vector2)enemy.transform.position - (Vector2)transform.position;
+        if (toEnemy.x * facing < -0.05f)
+        {
+            continue;
+        }
+
+        damaged.Add(enemy);
+        enemy.ChangeHealth(-StatsManager.Instance.damage);
+
+        EnemyKnockDown knockDown = enemy.GetComponent<EnemyKnockDown>();
+        if (knockDown != null)
+        {
+            knockDown.KnockDown(transform, StatsManager.Instance.knockbackForce, StatsManager.Instance.knockbackTime, StatsManager.Instance.stuntime);
+        }
     }
 }
 public void StopAttack()

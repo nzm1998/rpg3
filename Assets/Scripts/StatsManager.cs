@@ -20,6 +20,13 @@ public float attackRange;
   [Header("health stats")]
     public int maxHealth;
     public int currentHealth;
+[Header("enemy stats")]
+  public int enemyDamage = 1;
+  public float enemyAttackRange = 0.7f;
+  public float enemyMoveSpeed = 2.6f;
+  public float enemyAttackDistance = 1f;
+  public float enemyAttackCooldown = 1.4f;
+  public int enemyMaxHealth = 3;
     void Awake()
     {
         if (Instance == null)

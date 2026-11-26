@@ -14,10 +14,21 @@ void Start()
 
 public void KnockDown(Transform player, float knockbackForce, float knockbacktime,float stuntime)
     {
+        Vector2 knockbackDirection = ((Vector2)transform.position - (Vector2)player.position).normalized;
+        KnockDownByDirection(knockbackDirection, knockbackForce, knockbacktime, stuntime);
+    }
+
+// 箭矢命中：按箭的飞行方向把人顶开
+public void KnockDownByDirection(Vector2 direction, float knockbackForce, float knockbacktime, float stuntime)
+    {
+        if (direction.sqrMagnitude < 0.0001f)
+        {
+            direction = Vector2.right;
+        }
+
         enemyMovement.ChangeState(EnemyState.KnockedBack);
         StartCoroutine(KnockdownCoroutine(knockbacktime, stuntime));
-        Vector2 knockbackDirection = (transform.position - player.position).normalized;
-        rb.linearVelocity = knockbackDirection * StatsManager.Instance.knockbackForce;
+        rb.linearVelocity = direction.normalized * StatsManager.Instance.knockbackForce;
         Debug.Log("Knockback applied to enemy");
     }
     IEnumerator KnockdownCoroutine(float knockbackTime, float stuntime)

@@ -55,19 +55,19 @@ public float checkpointRadius=5f;
                 flip();
             }
         Vector2 direction = (player.position - transform.position).normalized;
-        rb.linearVelocity = direction * StatsManager.Instance.speed;
+        rb.linearVelocity = direction * StatsManager.Instance.enemyMoveSpeed;
     }
     public void CheckForPlayer(){
         Collider2D[] hitPlayers = Physics2D.OverlapCircleAll(checkpoint.position, checkpointRadius, playerLayer);
         if(hitPlayers.Length > 0)
         {
             player = hitPlayers[0].transform;
-       if(Vector2.Distance(player.position, transform.position) <= StatsManager.Instance.attackRange&& attackcooldownTimer <= 0)
+       if(Vector2.Distance(player.position, transform.position) <= StatsManager.Instance.enemyAttackDistance&& attackcooldownTimer <= 0)
         {
-            attackcooldownTimer = StatsManager.Instance.attackcooldown;
+            attackcooldownTimer = StatsManager.Instance.enemyAttackCooldown;
             ChangeState(EnemyState.Attack);
         }
-        else if(Vector2.Distance(player.position, transform.position) > StatsManager.Instance.attackRange&&currentState != EnemyState.Attack)
+        else if(Vector2.Distance(player.position, transform.position) > StatsManager.Instance.enemyAttackDistance&&currentState != EnemyState.Attack)
         {
             ChangeState(EnemyState.Chase);
         }

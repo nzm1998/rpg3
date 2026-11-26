@@ -28,8 +28,21 @@ public class Arrow : MonoBehaviour
     {
         if ((enemylayer.value & (1 << collision.gameObject.layer)) > 0)
         {
-            collision.gameObject.GetComponent<EnemyHealth>().ChangeHealth(-damage);
-            collision.gameObject.GetComponent<EnemyKnockDown>().KnockDown(transform, StatsManager.Instance.knockbackForce, StatsManager.Instance.knockbackTime, StatsManager.Instance.stuntime);
+            EnemyHealth health = collision.gameObject.GetComponent<EnemyHealth>();
+            if (health != null)
+            {
+                health.ChangeHealth(-damage);
+            }
+
+            EnemyKnockDown knockDown = collision.gameObject.GetComponent<EnemyKnockDown>();
+            if (knockDown != null)
+            {
+                // 用箭自己的飞行方向击退，而不是玩家到敌人的方向
+                knockDown.KnockDownByDirection(direction, StatsManager.Instance.knockbackForce,
+                                               StatsManager.Instance.knockbackTime,
+                                               StatsManager.Instance.stuntime);
+            }
+
             AttachToTraget(collision.gameObject.transform);
         }
         else if ((obstacleLayer.value & (1 << collision.gameObject.layer)) > 0)

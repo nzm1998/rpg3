@@ -27,7 +27,11 @@ public class PlayerBow : MonoBehaviour
     {
         if (bowCoolDownTimer <=0)
         {
-            HandleAiming();
+            // 射击动作期间锁定方向：按别的方向键不再改变瞄准与动作
+            if (!playerMovement.isShooting)
+            {
+                HandleAiming();
+            }
             if (Input.GetButtonDown("shoot"))
             {
                 playerMovement.isShooting = true;
