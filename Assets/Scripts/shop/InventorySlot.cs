@@ -3,7 +3,6 @@ using UnityEngine.XR;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using static UnityEngine.Rendering.VirtualTexturing.Debugging;
 
 public class InventorySlot : MonoBehaviour,IPointerClickHandler
 {

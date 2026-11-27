@@ -1,8 +1,5 @@
 using Unity.Mathematics;
-using UnityEngine.XR;
 using UnityEngine;
-using static UnityEngine.Rendering.VirtualTexturing.Debugging;
-using UnityEditor.Experimental.GraphView;
 
 public class PlayerBow : MonoBehaviour
 {
