@@ -10,6 +10,11 @@ public class Seller : MonoBehaviour
     public CanvasGroup shopCanvasGroup;
     [SerializeField]private Camera camera;
     [SerializeField]private Vector3 offset=new Vector3(0,0,-1);
+    private ShopManager shopManager;
+    void Start()
+    {
+        shopManager = FindFirstObjectByType<ShopManager>();
+    }
     void Update()
     {
         if (isIn)
@@ -20,6 +25,7 @@ public class Seller : MonoBehaviour
                 {
                     shopCanvasGroup.alpha = 1;
                     isShopOpen = true;
+                    shopManager?.SetShopState(true);
                     shopCanvasGroup.interactable = true;
                     shopCanvasGroup.blocksRaycasts = true;
                     Time.timeScale = 0;
@@ -29,6 +35,7 @@ public class Seller : MonoBehaviour
                 else
                 {
                     isShopOpen = false;
+                    shopManager?.SetShopState(false);
                     shopCanvasGroup.alpha = 0;
                     shopCanvasGroup.interactable = false;
                     shopCanvasGroup.blocksRaycasts = false;

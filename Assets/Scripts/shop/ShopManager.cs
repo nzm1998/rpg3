@@ -14,7 +14,11 @@ public class ShopManager : MonoBehaviour
     void Start()
     {
         PopulateShopItems();
-        OnShopStateChanged?.Invoke(this, true);
+        OnShopStateChanged?.Invoke(this, false);
+    }
+    public void SetShopState(bool isActive)
+    {
+        OnShopStateChanged?.Invoke(this, isActive);
     }
     public void PopulateShopItems()
     {
@@ -31,7 +35,7 @@ public class ShopManager : MonoBehaviour
     }
     public void TryBuy(ItemSO itemSO, int price)
     {
-        if (itemSO != null && inventoryManager.gold >= 0)
+        if (itemSO != null && inventoryManager.gold >= price)
         {
             if (HasSpaceForItem(itemSO))
             {

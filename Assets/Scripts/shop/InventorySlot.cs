@@ -44,7 +44,8 @@ public class InventorySlot : MonoBehaviour,IPointerClickHandler
                 }
                 else
                 {
-                if (itemSO.currentHealth > 0 && itemSO.currentHealth >= itemSO.maxHealth)
+                if (itemSO.currentHealth > 0 &&
+                    StatsManager.Instance.currentHealth >= StatsManager.Instance.maxHealth)
                 {
                     return;
                 }
